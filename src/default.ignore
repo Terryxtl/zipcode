@@ -1,0 +1,66 @@
+# zc 常见应忽略项（gitignore 语法，一行一条，# 开头为注释）
+# 打包时若发现这些项未被项目 .gitignore 排除，会列出来并询问：
+#   [y] 全部打包 / [e] 排除这些项后打包 / [N] 取消
+# 可自由增删；删除本文件后下次运行会重新生成默认内容。
+
+# 构建产物
+target/
+dist/
+build/
+out/
+bin/
+obj/
+cmake-build-*/
+DerivedData/
+
+# 依赖与包管理
+node_modules/
+bower_components/
+.pnpm-store/
+Pods/
+.dart_tool/
+.terraform/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 前端框架与缓存
+.next/
+.nuxt/
+.svelte-kit/
+.angular/
+.turbo/
+.parcel-cache/
+.cache/
+.expo/
+
+# 测试覆盖率
+coverage/
+htmlcov/
+.nyc_output/
+
+# IDE 与系统
+.idea/
+.vscode/
+.vs/
+.gradle/
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# 杂项文件
+*.log
+.env
+*.class
+*.swp
+*.tmp

@@ -1,0 +1,45 @@
+[package]
+name = "zc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "尊重 .gitignore 的项目打包压缩工具（zip / tar.gz / tar.bz2 / tar.xz / tar.zst）"
+keywords = ["zip", "tar", "archive", "gitignore", "cli"]
+categories = ["command-line-utilities", "compression"]
+readme = false
+
+[[bin]]
+name = "zc"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+bzip2 = "0.6"
+clap = { version = "4.6.7", features = ["derive", "wrap_help"] }
+ctrlc = { version = "3.5.3", features = ["termination"] }
+flate2 = "1.1.10"
+ignore = "0.4.34"
+indicatif = "0.18.6"
+# 与 zip 的 jiff-02 特性保持同一主版本，用于把文件 mtime 转为 zip 的本地时间戳
+jiff = "0.2"
+lzma-rust2 = { version = "0.23", default-features = false, features = ["std", "encoder", "xz", "optimization"] }
+tar = "0.4.46"
+tempfile = "3.27.0"
+zip = { version = "9.2.2", default-features = false, features = ["bzip2", "deflate", "jiff-02", "xz", "zstd"] }
+zstd = "0.14.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_precision_loss = "allow"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
