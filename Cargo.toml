@@ -6,7 +6,7 @@ rust-version = "1.89"
 description = "尊重 .gitignore 的项目打包压缩工具（zip / tar.gz / tar.bz2 / tar.xz / tar.zst）"
 keywords = ["zip", "tar", "archive", "gitignore", "cli"]
 categories = ["command-line-utilities", "compression"]
-readme = false
+readme = "README.md"
 
 [[bin]]
 name = "zc"
