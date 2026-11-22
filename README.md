@@ -3,6 +3,7 @@
 > 尊重 `.gitignore` 的项目打包压缩工具
 
 [![Rust](https://img.shields.io/badge/rust-1.89%2B-orange?logo=rust)](https://www.rust-lang.org)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)](#-许可证)
 ![Formats](https://img.shields.io/badge/formats-zip%20%7C%20tar.gz%20%7C%20tar.bz2%20%7C%20tar.xz%20%7C%20tar.zst-blue)
 
 `zc` 按目录内的 `.gitignore` 规则收集文件，打包为 zip 或 tar 归档。打包前会提醒你**未被忽略的构建产物、依赖目录、敏感文件**，以及**超过 100 MB 的大体积项**，避免把 `node_modules/`、`target/`、`.env` 一并打进去。
@@ -169,3 +170,12 @@ cargo test
 cargo clippy --all-targets
 cargo fmt
 ```
+
+## 📄 许可证
+
+本项目采用以下任一许可证授权，由你选择：
+
+- Apache License, Version 2.0（[LICENSE-APACHE](LICENSE-APACHE)）
+- MIT License（[LICENSE-MIT](LICENSE-MIT)）
+
+除非你明确声明，否则你有意提交给本项目的任何贡献，按 Apache-2.0 许可证的定义，均以上述双许可证授权，不附加任何额外条款或条件。
